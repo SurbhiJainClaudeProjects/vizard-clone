@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vizard Clone — AI Short Clip Generator</title>
+  <link rel="stylesheet" href="/static/css/main.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo">✦ ClipForge</div>
+  <div class="tagline">AI-powered short clip generator</div>
+</header>
+
+<main>
+
+  <!-- ═══════════════ INPUT SCREEN ═══════════════ -->
+  <section id="screen-input" class="screen active">
+    <h1 class="hero-title">Turn long videos into viral clips</h1>
+    <p class="hero-sub">Paste a YouTube or video URL — we'll find the best moments and add captions automatically.</p>
+
+    <div class="url-row">
+      <input
+        id="url-input"
+        class="url-input"
+        type="url"
+        placeholder="https://youtube.com/watch?v=..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="submit-btn" class="btn-primary">Generate Clips</button>
+    </div>
+
+    <p class="section-label">Caption Style</p>
+    <div id="style-grid-input" class="style-grid"></div>
+  </section>
+
+  <!-- ═══════════════ PROGRESS SCREEN ═══════════════ -->
+  <section id="screen-progress" class="screen">
+    <div class="progress-wrap">
+      <h2 class="progress-title">Processing your video</h2>
+      <p id="progress-sub" class="progress-sub">Starting...</p>
+
+      <div class="steps">
+        <div class="step active" data-stage="downloading">
+          <div class="step-dot">1</div>
+          <span class="step-label">Download</span>
+        </div>
+        <div class="step" data-stage="transcribing">
+          <div class="step-dot">2</div>
+          <span class="step-label">Transcribe</span>
+        </div>
+        <div class="step" data-stage="analyzing">
+          <div class="step-dot">3</div>
+          <span class="step-label">Analyze</span>
+        </div>
+        <div class="step" data-stage="rendering">
+          <div class="step-dot">4</div>
+          <span class="step-label">Render</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-track">
+        <div id="progress-fill" class="progress-bar-fill"></div>
+      </div>
+      <p id="progress-pct" class="progress-pct">0%</p>
+
+      <button id="cancel-btn" class="btn-cancel">Cancel</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════ RESULTS SCREEN ═══════════════ -->
+  <section id="screen-results" class="screen">
+    <div class="results-header">
+      <h2 class="results-title">Your Clips are Ready</h2>
+      <button id="btn-start-over" class="btn-secondary">Start Over</button>
+    </div>
+
+    <div id="clips-grid" class="clips-grid"></div>
+
+    <div class="restyle-bar">
+      <p class="section-label">Try a Different Caption Style</p>
+      <div id="style-grid-results" class="style-grid"></div>
+      <button id="btn-restyle" class="btn-primary">Re-render with New Style</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<!-- Socket.IO client -->
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="/static/js/main.js"></script>
+</body>
+</html>
